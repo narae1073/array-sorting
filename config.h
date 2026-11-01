@@ -1,3 +1,3 @@
 #pragma once
 
-#define ARRAY_LENGTH 20000
+#define ARRAY_LENGTH 1000

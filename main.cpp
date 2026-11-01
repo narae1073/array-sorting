@@ -21,6 +21,9 @@ int main(void)
 
     RUN_ALGO(bubble);
     RUN_ALGO(selectAndSwap);
+    RUN_ALGO(mergeSortWrapper);
+    RUN_ALGO(shellSort);
+    RUN_ALGO(quickSortWrapper);
 
     printf("프로그램을 종료하려면 엔터(Enter)를 누르세요...!");
     getchar(); // 입력 버퍼를 비워야 할 수도 있어서 보통 2번 써줌.
