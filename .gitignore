@@ -36,3 +36,13 @@
 *.app
 
 # End of https://www.toptal.com/developers/gitignore/api/c++
+
+### Build artifacts ###
+# MSVC debug symbols
+*.pdb
+*.ilk
+
+# Binaries produced by the VS Code build task / Makefile
+/main
+/sortingFunctions
+/build/

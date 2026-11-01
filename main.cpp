@@ -6,9 +6,9 @@
 #include "sortingFunctions.h"
 #include "arrayUtils.h"
 
-#define RUN_ALGO(func) showAlgorithm(#func, func)
+#define RUN_ALGO(func) showAlgorithm(#func, func, base)
 
-void showAlgorithm(const char *name, void (*sortFunc)(int *, int));
+static void showAlgorithm(const char *name, void (*sortFunc)(int *, int), const int *source);
 
 int main(void)
 {
@@ -18,6 +18,13 @@ int main(void)
     // system("cls");
 
     printf("hello this is array sorting example\n\n");
+
+    // 난수 시드는 프로그램 시작 시 한 번만 설정한다.
+    // 모든 알고리즘이 같은 입력을 정렬하도록 원본은 그대로 두고 복사본을 넘긴다.
+    srand((unsigned int)time(NULL));
+
+    int base[ARRAY_LENGTH];
+    randomizeIntArray(base, ARRAY_LENGTH);
 
     RUN_ALGO(bubble);
     RUN_ALGO(selectAndSwap);
@@ -32,13 +39,15 @@ int main(void)
     return 0;
 }
 
-void showAlgorithm(const char *name, void (*sortFunc)(int *, int))
+static void showAlgorithm(const char *name, void (*sortFunc)(int *, int), const int *source)
 {
     printf("-- %s --\n", name);
 
     int arr[ARRAY_LENGTH];
-
-    randomizeIntArray(arr, ARRAY_LENGTH);
+    for (int i = 0; i < ARRAY_LENGTH; i++)
+    {
+        arr[i] = source[i];
+    }
 
     if (ARRAY_LENGTH <= 20)
     {
